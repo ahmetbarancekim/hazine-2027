@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hazine 2027 Borç Servisi</title>
+<meta name="description" content="Hazine'nin 2027 faiz ve anapara ödemeleri tahmini. Ahmet Baran Çekim.">
+<style>
+:root{--bg:#fbf9f4;--ink:#14202e;--mut:#5f6773;--rule:#d9d3c6;--soft:#f1ede3;--navy:#163a63;--pr:#a8b6c8;--cu:#b4531f;--c1:#1f4e82;--c2:#c0622b;--c3:#2f8f83;--c4:#b98a14;--c5:#8a4f9e;--c6:#6d8c2f}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10151c;--ink:#e9e6df;--mut:#9aa2ad;--rule:#2c3541;--soft:#19212b;--navy:#8fb8e8;--pr:#4a5a70;--cu:#e58a55;--c1:#4f8ad0;--c2:#d9743a;--c3:#2ea393;--c4:#b98d1c;--c5:#a86cc0;--c6:#7fa33a}}
+:root[data-theme=dark]{--bg:#10151c;--ink:#e9e6df;--mut:#9aa2ad;--rule:#2c3541;--soft:#19212b;--navy:#8fb8e8;--pr:#4a5a70;--cu:#e58a55;--c1:#4f8ad0;--c2:#d9743a;--c3:#2ea393;--c4:#b98d1c;--c5:#a86cc0;--c6:#7fa33a}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 -apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:860px;margin:0 auto;padding:0 18px 56px}
+h1,h2,.big,.fig{font-family:Charter,"Iowan Old Style",Georgia,"Noto Serif",serif}
+header{border-top:6px solid var(--navy);padding:26px 0 0;margin-bottom:8px}
+.kick{font-size:13px;color:var(--cu);font-weight:700;margin:0 0 8px}
+h1{font-size:clamp(30px,7vw,52px);line-height:1.08;margin:0 0 12px;letter-spacing:-.01em;font-weight:700}
+.lead{font-size:clamp(17px,2.6vw,20px);line-height:1.55;margin:0 0 6px;max-width:40em}
+.by{font-size:13px;color:var(--mut);margin:14px 0 0}
+section{border-top:1px solid var(--rule);padding:30px 0 8px;margin-top:26px}
+h2{font-size:clamp(21px,3.6vw,28px);line-height:1.25;margin:0 0 8px}
+.no{font-size:12.5px;font-weight:700;color:var(--mut);margin:0 0 6px}
+p{margin:0 0 14px;max-width:42em}.note{font-size:12.5px;color:var(--mut);line-height:1.5;margin-top:10px}
+.heads{display:grid;grid-template-columns:repeat(4,1fr);margin-top:24px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule)}
+.heads div{padding:14px 12px 14px 0}.heads span{display:block;font-size:12.5px;color:var(--mut);line-height:1.35}
+.big{display:block;font-size:clamp(30px,5vw,42px);line-height:1.15;font-weight:700}
+.heads em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--cu);display:block;min-height:20px}
+@media(max-width:640px){.heads{grid-template-columns:1fr 1fr}.heads div:nth-child(n+3){border-top:1px solid var(--rule)}}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+button{font:inherit;font-size:14px;padding:8px 14px;min-height:40px;border:1px solid var(--rule);background:transparent;color:var(--ink);border-radius:999px;cursor:pointer}
+button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12.5px;color:var(--mut)}.lg i{display:inline-block;width:10px;height:10px;margin-right:6px}
+.cols{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,1vw,12px);height:300px;margin-top:12px;border-bottom:1.5px solid var(--ink)}
+.col{display:flex;flex-direction:column;justify-content:flex-end;height:100%;cursor:pointer;min-width:0;border:0;padding:0;background:none;border-radius:0;color:inherit}
+.col b{font-size:clamp(9px,1.8vw,13px);text-align:center;font-weight:700;line-height:1.6;white-space:nowrap}
+.stack{display:flex;flex-direction:column-reverse;gap:1.5px;transform-origin:bottom;animation:up .9s cubic-bezier(.2,.7,.2,1) both}
+.stack i{display:block;transition:height .45s ease}
+@keyframes up{from{transform:scaleY(0)}}
+.mon{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(3px,1vw,12px);font-size:clamp(10px,1.7vw,12.5px);color:var(--mut);text-align:center;margin-top:4px}
+.mon .s{color:var(--ink);font-weight:700}
+.det{background:var(--soft);padding:12px 14px;margin-top:12px;font-size:14px;min-height:104px}
+.det table{margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:7px 4px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+th:first-child,td:first-child{text-align:left}th{font-size:12.5px;color:var(--mut);font-weight:600}
+tr.t td{font-weight:700;border-top:1.5px solid var(--ink);border-bottom:1.5px solid var(--ink)}
+.det td{border:0;padding:1px 0}
+.lock{display:flex;gap:2px;height:54px;margin:8px 0}.lock div{color:#fff;display:flex;align-items:center;padding-left:10px;font-weight:700;font-size:18px;min-width:0;white-space:nowrap}
+.tor{margin-top:6px}.tr{display:grid;grid-template-columns:minmax(110px,30%) 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid var(--rule);font-size:13.5px;line-height:1.35}
+.tr small{display:block;color:var(--mut)}
+.ax{position:relative;height:30px}.ax:before{content:"";position:absolute;left:50%;top:-6px;bottom:-6px;border-left:1.5px solid var(--ink)}
+.ax i{position:absolute;top:4px;height:22px}.ax b{position:absolute;top:5px;font-size:12.5px;white-space:nowrap}
+.heat td.h{background:color-mix(in srgb,var(--cu) var(--a),transparent)}
+.sl{display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}.sl label{display:block;font-size:14px}.sl output{float:right;font-weight:700}
+input[type=range]{width:100%;height:34px;accent-color:var(--cu)}
+@media(max-width:640px){.sl{grid-template-columns:1fr}.cols{height:260px}}
+.live{position:sticky;bottom:0;background:var(--ink);color:var(--bg);padding:10px 14px;display:flex;justify-content:space-between;gap:8px;font-size:12px;margin-top:14px}.live b{display:block;font-size:19px;line-height:1.3}
+details{border-bottom:1px solid var(--rule);padding:10px 0}summary{cursor:pointer;font-weight:700}details p{margin:8px 0 0;font-size:14.5px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body><main>
+
+<header>
+<p class="kick">Kamu maliyesi notu · 25 Aralık 2026</p>
+<h1>2027'de Hazine'nin borç servisi</h1>
+<p class="lead">Faiz ve anapara birlikte yaklaşık 8,4 trilyon TL tutuyor. Finansman Programı'nın 454 milyar TL üzerindeki bu tablonun büyük bölümü faizden geliyor.</p>
+<p class="by">Ahmet Baran Çekim</p>
+<div class="heads">
+<div><span>Toplam borç servisi, milyar TL</span><b class="big" id="k1"></b><em id="e1"></em></div>
+<div><span>Faiz ödemesi, milyar TL</span><b class="big" id="k2"></b><em id="e2"></em></div>
+<div><span>Anapara ödemesi, milyar TL</span><b class="big" id="k3"></b><em id="e3"></em></div>
+<div><span>Ek borçlanma ihtiyacı, milyar TL</span><b class="big" id="k4"></b><em id="e4"></em></div>
+</div>
+</header>
+
+<section>
+<p class="no">Grafik 1 · Ödeme takvimi</p>
+<h2>Temmuz ve ekim yıllık borç servisinin yüzde 29'unu taşıyor</h2>
+<p>İki ayın her birinde ödeme 1,2 trilyon TL civarında. Temmuzda yükü TÜFE'ye endeksli kağıtların faizi, ekimde ise anapara itfaları büyütüyor. Bir aya dokunarak dökümünü görebilirsiniz.</p>
+<div class="tabs" id="vw"><button data-v="t" class="on">Toplam</button><button data-v="f">Faizin kaynağı</button><button data-v="a">Anapara</button></div>
+<div class="lg" id="lg"></div><div class="cols" id="ch"></div><div class="mon" id="mn"></div><div class="det" id="dt" aria-live="polite"></div>
+<p class="note">Milyar TL. Nakit bazlı.</p>
+</section>
+
+<section>
+<p class="no">Grafik 2 · Faizin ne kadarı bugünden belli</p>
+<h2>2027 faizinin yaklaşık yüzde 84'ü mevcut borç stokundan geliyor</h2>
+<div class="lock"><div style="flex:84.5;background:var(--c1)">Mevcut stok %84</div><div style="flex:15.5;background:var(--c2)">%16</div></div>
+<p class="note">Turuncu bölüm 2027'de yapılacak yeni iç ve dış borçlanmanın aynı yıl içinde ödenecek faizi. Mevcut stokun TLREF'e bağlı bölümü faiz patikasıyla değişmeye devam eder.</p>
+</section>
+
+<section>
+<p class="no">Grafik 3 · Duyarlılık</p>
+<h2>Faiz patikası enflasyondan çok daha belirleyici</h2>
+<p id="sens"></p>
+<div class="tor" id="tor"></div>
+<p class="note">Baz tahmine göre yıllık faiz ödemesindeki değişim, milyar TL. Turuncu artışı, yeşil azalışı gösterir. Altın ve döviz payı yükseldikçe 2027 faizi düşüyor. Her satırda diğer varsayımlar bazda tutuldu. Enflasyonun etkisinin küçük kalması, TÜFE'ye endeksli kağıtlarda anapara farkının yalnızca itfada ödenmesinden kaynaklanıyor. Faiz patikasının enflasyona vereceği tepki bu satıra dahil değil.</p>
+</section>
+
+<section>
+<p class="no">Tablo 1 · Borçlanma takvimi</p>
+<h2>Ek borçlanma ihtiyacı yılın ikinci yarısında yoğunlaşıyor</h2>
+<p id="bor"></p>
+<table class="heat"><thead><tr><th>Ay</th><th>Faiz</th><th>Anapara</th><th>Toplam</th><th>Ek borçlanma</th></tr></thead><tbody id="mt"></tbody></table>
+<p class="note">Milyar TL. Ek borçlanmanın aylara dağılımı model çıktısı olmayıp kendi değerlendirmemdir. Mart sonrasının aylık finansman programı henüz yayımlanmadı.</p>
+<table style="margin-top:18px"><thead><tr><th>Yıllık büyüklükler, milyar TL</th><th>Program</th><th>Tahmin</th></tr></thead><tbody id="cmp"></tbody></table>
+<p class="note" id="lim"></p>
+</section>
+
+<section id="lab">
+<p class="no">Senaryo aracı</p>
+<h2>Varsayımları kendiniz değiştirin</h2>
+<div class="tabs" id="sc"><button data-s="low">Düşük</button><button data-s="base" class="on">Baz</button><button data-s="stress">Stres</button><button data-s="mkt">Piyasa eğrisi</button><button data-s="tight">İkinci yarıda sıkılaşma</button></div>
+<p style="margin:6px 0 2px"><b>TLREF patikası</b> <span class="note">çeyrek ortalaması, yüzde</span></p>
+<div class="sl">
+<label>1. çeyrek <output id="o_q1"></output><input type="range" id="q1" min="25" max="45" step="0.1" value="38.5"></label>
+<label>2. çeyrek <output id="o_q2"></output><input type="range" id="q2" min="25" max="45" step="0.1" value="35.5"></label>
+<label>3. çeyrek <output id="o_q3"></output><input type="range" id="q3" min="25" max="45" step="0.1" value="33.5"></label>
+<label>4. çeyrek <output id="o_q4"></output><input type="range" id="q4" min="25" max="45" step="0.1" value="32"></label>
+</div>
+<p style="margin:14px 0 2px"><b>Diğer varsayımlar</b></p>
+<div class="sl">
+<label>Bütün TL faizlerinde paralel kayma <output id="o_sh"></output><input type="range" id="sh" min="-300" max="300" step="25" value="0"></label>
+<label>2027 yıl sonu enflasyonu <output id="o_inf"></output><input type="range" id="inf" min="20" max="31" step="0.5" value="25.5"></label>
+<label>Yıl sonu dolar/TL <output id="o_fx"></output><input type="range" id="fx" min="58" max="70" step="0.1" value="62.7"></label>
+<label>Mart sonrası altın ve döviz payı <output id="o_s"></output><input type="range" id="s" min="16" max="33" step="1" value="24"></label>
+<label>Borçlanma dışında karşılanan fark <output id="o_of"></output><input type="range" id="of" min="0" max="450" step="1" value="44"></label>
+</div>
+<div class="live"><div>Borç servisi<b id="l1"></b></div><div>Faiz<b id="l2"></b></div><div>Ek borçlanma<b id="l4"></b></div></div>
+<p class="note">Milyar TL. Üstteki rakamlar, Grafik 1 ve Tablo 1 bu seçimlerle birlikte güncellenir.</p>
+</section>
+
+<section>
+<p class="note">Kaynak Hazine ve Maliye Bakanlığı verileri ve kendi hesaplamalarım. Tahminler yazara aittir, yatırım tavsiyesi değildir.</p>
+<p class="by">Ahmet Baran Çekim</p>
+</section>
+</main>
+<script>!function(){var t,n,a=["Ocak","Şubat","Mart","Nisan","Mayıs","Haziran","Temmuz","Ağustos","Eylül","Ekim","Kasım","Aralık"],e=["Sabit ve iskontolu","TLREF ve değişken","TÜFE'ye endeksli","Özel tertip, döviz, altın","Yeni iç borçlanma","Dış borç"],i=function(t){return document.getElementById(t)},r=function(t,n){return t.toLocaleString("tr-TR",{minimumFractionDigits:n||0,maximumFractionDigits:n||0})},o=function(t){var n=Math.round(t);return(n>0?"+":n<0?"−":"")+r(Math.abs(n))},l=function(t){return t.reduce(function(t,n){return t+n},0)},s="t",d=6,u={S:{M:[[129.6,223.3,83.6,6.4,0,61.9],[108,32.8,1.8,7.7,0,25.5],[176.2,135.4,1.7,1.2,58.3,49.9],[217.4,62.3,2.3,225.2,26,24.4],[74.5,22.7,2,2.8,1.1,38.7],[12,93.3,30.3,2.4,38.9,7],[91.8,217,348.9,6.5,135.7,76.4],[18.6,31.2,75.8,6.3,24,29],[156.8,120.1,1.9,.5,142.7,44.4],[219.6,59.4,2.6,4,183.9,29.5],[55,17.1,2.2,3.1,4.2,42],[3.2,77.7,90,.6,47.6,10.3]],I:[504.8,175.8,422.7,557.6,141.8,183.9,876.3,184.9,466.4,499,123.6,229.4],P:[257.1,743.1,287.8,166,128,250.7,335.8,519.5,325.3,696.5,204.3,95.3],PI:[245.7,563.7,102.7,158.6,115.2,239.5,226.9,497.3,195.7,684.9,190.1,82.7],PE:[11.4,179.5,185.1,7.4,12.9,11.3,108.9,22.2,129.6,11.6,14.2,12.6],T:[761.9,918.9,710.5,723.6,269.8,434.6,1212.1,704.4,791.7,1195.5,327.9,324.7],E:[0,0,0,46.9,0,23.4,117.1,23.4,70.3,82,0,46.9],ti:4366.2,tp:4009.3,ex:410},T:[[-105,105],[38.8,-38.8],[-18.5,29.1],[-14.4,14.4]]},c=0,m=[38.5,35.5,33.5,32];function f(){var t;clearTimeout(n),t=v(),i("o_sh").textContent=(t.sh>0?"+":"")+r(t.sh)+" bp",i("o_inf").textContent="%"+r(t.inf,1),i("o_fx").textContent=r(t.fx,1),i("o_s").textContent="%"+t.s,i("o_of").textContent=r(t.of)+" milyar TL",t.q.forEach(function(t,n){i("o_q"+(n+1)).textContent=r(t,1)}),n=setTimeout(function(){var t=v(),n=++c,a="sh="+t.sh+"&inf="+t.inf+"&fx="+t.fx+"&s="+t.s+"&of="+t.of+t.q.map(function(t,n){return"&q"+(n+1)+"="+t}).join("");fetch("https://hazineborclanmahesap.ahmetbarancekim.workers.dev/?"+a).then(function(t){if(!t.ok)throw 0;return t.json()}).then(function(t){n===c&&(u=t,y(),p())}).catch(function(){n===c&&(i("bor").textContent="Hesap servisine şu an ulaşılamıyor. Görünen rakamlar son başarılı hesaba ait.")})},200)}function v(){return{sh:+i("sh").value,inf:+i("inf").value,fx:+i("fx").value,s:+i("s").value,of:+i("of").value,q:[1,2,3,4].map(function(t){return+i("q"+t).value})}}function h(){var n,o,u,c;"t"==s?(n=["Faiz","Anapara"],o=["var(--navy)","var(--pr)"],u=t.I.map(function(n,a){return[n,t.P[a]]}),c=1400):"a"==s?(n=["İç borç","Dış borç"],o=["var(--navy)","var(--c2)"],u=t.PI.map(function(n,a){return[n,t.PE[a]]}),c=1e3):(n=e,o=[1,2,3,4,5,6].map(function(t){return"var(--c"+t+")"}),u=t.M,c=1e3),c=Math.max(c,100*Math.ceil(Math.max.apply(null,u.map(l))/100)+100),i("lg").innerHTML=n.map(function(t,n){return"<span><i style='background:"+o[n]+"'></i>"+t+"</span>"}).join("");var m=i("ch");m.dataset.v!==s&&(m.dataset.v=s,m.innerHTML=u.map(function(t,n){return"<button class='col' data-m='"+n+"' aria-label='"+a[n]+"'><b></b><span class='stack' style='animation-delay:"+40*n+"ms'>"+t.map(function(t,n){return"<i style='background:"+o[n]+"'></i>"}).join("")+"</span></button>"}).join(""));var f=(window.innerWidth<=640?260:300)-24;[].forEach.call(m.children,function(t,n){t.firstChild.textContent=r(l(u[n])),t.style.opacity=n==d?1:.72,[].forEach.call(t.lastChild.children,function(t,a){t.style.height=(u[n][a]/c*f).toFixed(1)+"px"})}),i("mn").innerHTML=a.map(function(t,n){return"<span class='"+(n==d?"s":"")+"'>"+t.slice(0,3)+"</span>"}).join(""),i("dt").innerHTML="<b>"+a[d]+" · "+r(l(u[d]))+" milyar TL</b><table>"+n.map(function(t,n){return u[d][n]>=.5?"<tr><td>"+t+"</td><td>"+r(u[d][n])+"</td></tr>":""}).join("")+"</table>"}function p(){var t=[["TL faizleri","−300 ile +300 bp",u.T[0][0],u.T[0][1]],["Altın ve döviz payı","%16 ile %33",u.T[1][0],u.T[1][1]],["Dolar/TL","58 ile 70",u.T[2][0],u.T[2][1]],["Enflasyon","%20 ile %31",u.T[3][0],u.T[3][1]]],n=Math.max.apply(null,t.map(function(t){return Math.max(Math.abs(t[2]),Math.abs(t[3]))}));i("tor").innerHTML=t.map(function(t){var a="";return[t[2],t[3]].forEach(function(t){var e=Math.abs(t)/n*36,i=t<0;a+="<i style='background:var(--"+(i?"c3":"cu")+");width:"+e+"%;"+(i?"right":"left")+":50%'></i><b style='"+(i?"right":"left")+":calc("+(50+e)+"% + 5px)'>"+o(t)+"</b>"}),"<div class='tr'><div><b>"+t[0]+"</b><small>"+t[1]+"</small></div><div class='ax'>"+a+"</div></div>"}).join(""),i("sens").textContent="TL faizlerinde 100 baz puanlık bir fark yıllık faiz ödemesini yaklaşık "+r(Math.abs(t[0][3])/3)+" milyar TL değiştiriyor. Yıl sonu enflasyonunda 1 puanlık farkın doğrudan etkisi ise "+r((t[3][3]-t[3][2])/11)+" milyar TL civarında."}function y(){var n=v(),e=(t=u.S).ti+t.tp,s=t.ex;i("k1").textContent=i("l1").textContent=r(e),i("k2").textContent=i("l2").textContent=r(t.ti),i("k3").textContent=r(t.tp),i("k4").textContent=i("l4").textContent=r(s),i("e1").textContent="Programa göre "+o(e-7921.8),i("e2").textContent="Programa göre "+o(t.ti-3973.3),i("e3").textContent="Programa göre "+o(t.tp-3948.5),i("e4").textContent="Program 7.579",i("o_sh").textContent=(n.sh>0?"+":"")+r(n.sh)+" bp",i("o_inf").textContent="%"+r(n.inf,1),i("o_fx").textContent=r(n.fx,1),i("o_s").textContent="%"+n.s,i("o_of").textContent=r(n.of)+" milyar TL",n.q.forEach(function(t,n){i("o_q"+(n+1)).textContent=r(t,1)}),h();var d=Math.max.apply(null,t.E)||1;i("mt").innerHTML=a.map(function(n,a){return"<tr><td>"+n+"</td><td>"+r(t.I[a])+"</td><td>"+r(t.P[a])+"</td><td>"+r(t.T[a])+"</td><td class='h' style='--a:"+Math.round(t.E[a]/d*42)+"%'>"+r(t.E[a])+"</td></tr>"}).join("")+"<tr class='t'><td>Toplam</td><td>"+r(t.ti)+"</td><td>"+r(t.tp)+"</td><td>"+r(e)+"</td><td>"+r(s)+"</td></tr>";var c=l(t.E.slice(6));i("bor").textContent=s?"Programdaki 7.579 milyar TL'lik borçlanmanın üzerine yaklaşık "+r(s)+" milyar TL eklenmesini bekliyorum. Bunun "+r(c)+" milyar TL'si temmuz ve sonrasına düşüyor.":"Bu varsayımlarda programın üzerinde borçlanma ihtiyacı doğmuyor.";var m=7578.5+s,f=6761.7+s,p=m-t.tp;i("cmp").innerHTML=[["Toplam borçlanma",7578.5,m],["İç borçlanma",6761.7,f],["Net borçlanma",3630,p]].map(function(t){return"<tr><td>"+t[0]+"</td><td>"+r(t[1])+"</td><td>"+r(t[2])+"</td></tr>"}).join("")+"<tr><td>Faizin borç servisindeki payı</td><td>%50,2</td><td>%"+r(t.ti/e*100,1)+"</td></tr><tr><td>Faizin vergi gelirlerine oranı</td><td>%19,9</td><td>%"+r(t.ti/199.39,1)+"</td></tr><tr><td>Faizin GSYH'ye oranı</td><td>%3,6</td><td>%"+r(t.ti/1110,1)+"</td></tr>",i("lim").textContent="Ek ihtiyacın tamamı iç borçlanmadan karşılanırsa. Net borçlanma limiti 3.868 milyar TL. "+(p<=3868?"Tahmin limitin içinde kalıyor.":p<=4061?"Aşım Bakanlığın %5 artırım yetkisiyle karşılanabiliyor.":p<=4255?"Aşım için %5'lik iki artırımın birlikte kullanılması gerekiyor.":"İki artırım da yetmiyor.")}var x={low:[-200,22,60.5,24],base:[0,25.5,62.7,24],stress:[300,30,66.6,16],mkt:[0,25.5,62.7,24,[35.6,33.5,33.3,32.9]],tight:[0,25.5,62.7,24,[38.5,35.5,35,39]]};function b(t){[].forEach.call(i("sc").children,function(n){n.className=n.dataset.s===t?"on":""})}i("sc").addEventListener("click",function(t){var n=x[t.target.dataset.s];n&&(i("sh").value=n[0],i("inf").value=n[1],i("fx").value=n[2],i("s").value=n[3],i("of").value=44,(n[4]||m).forEach(function(t,n){i("q"+(n+1)).value=t}),b(t.target.dataset.s),f())}),i("vw").addEventListener("click",function(t){var n=t.target.dataset.v;n&&(s=n,[].forEach.call(i("vw").children,function(t){t.className=t.dataset.v===n?"on":""}),y())}),i("ch").addEventListener("click",function(t){var n=t.target.closest("[data-m]");n&&(d=+n.dataset.m,h())}),[].forEach.call(document.querySelectorAll("input"),function(t){t.addEventListener("input",function(){b(""),f()})}),i("ch").dataset.v="",y(),p(),window.addEventListener("resize",h)}();</script></body></html>
